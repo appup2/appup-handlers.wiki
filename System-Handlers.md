@@ -1,7 +1,7 @@
-<h2 id="form">Form</h2>
+<h1 id="form">Form</h1>
 
 
-<h3 id="form_set_fields">Form_set_fields:</h3>
+<h2>Sys_form_set_fields:</h2>
 
 
 
@@ -11,12 +11,37 @@
 
 Params: none
 
- 
-
-<h3 id="form_load">Form_load: </h3>
+ append_fields_url: To get fields from url and append them to form fields
 
 
-<h3>Populates Form data based on Id.</h3>
+<table>
+  <tr>
+   <td><strong>Param</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+   <td><strong>Default</strong>
+   </td>
+   <td><strong>Example</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>append_fields_url
+   </td>
+   <td>To get fields from db and append them to form fields
+   </td>
+   <td>NA
+   </td>
+   <td>clouddb/_db/PLUGINS/{{route.params.id}}
+   </td>
+  </tr>
+</table>
+
+
+<h2>Sys_form_load: </h2>
+
+
+<h2>Populates Form data based on Id.</h2>
 
 
 
@@ -28,7 +53,7 @@ Params: none
 
  Params: none
 
-<h3 id="form_submit">Form_submit:</h3>
+<h2>Sys_form_submit:</h2>
 
 
 
@@ -42,10 +67,45 @@ Params :
 
 
 
-*   helper_ref : Reference of helper(i.e., table) where data to be reflected after save
+*   parent_ref : Reference of helper(i.e., table) where data to be reflected after save
 *   validate : yes/no (default yes) validates the form input fields
 
-<h3 id="form_validate">Form_validate</h3>
+<table>
+  <tr>
+   <td>
+<strong>Param</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+   <td><strong>Default</strong>
+   </td>
+   <td><strong>Example</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>parent_ref
+   </td>
+   <td>Reference of helper(i.e., table) where data to be reflected after save
+   </td>
+   <td>NA
+   </td>
+   <td>parent_ref:tableref
+   </td>
+  </tr>
+  <tr>
+   <td>validate
+   </td>
+   <td>yes/no validates the form input fields
+   </td>
+   <td>yes
+   </td>
+   <td>validate:no
+   </td>
+  </tr>
+</table>
+
+
+<h2>Sys_form_validate</h2>
 
 
 
@@ -54,10 +114,10 @@ Params :
 
 Params: none
 
-<h2 id="modal">Modal</h2>
+<h1 id="modal">Modal</h1>
 
 
-<h3 id="modal_load">Modal_load:</h3>
+<h2>Sys_modal_load:</h2>
 
 
 
@@ -72,22 +132,98 @@ Params: json
 *   * modal_helper: helper that is to be opened in modal(ex: form)
 *   * title: Title of the modal ( Dynamic Value )  eg: {{title}}
 *   cdata: json(eg:[{form_field_name: "job_id",item_id_key:"id"},{form_field_name: "job_id",item_id:"7"}] i.e., form_field_name is field name in the form and item_id_key is the field_name in the row item clicked and item_id is a static value)
-*   button_name: To change ok button name of the modal dynamically(i.e., while adding ADD and while update SAVE)
+*   button_label: To change ok button name of the modal dynamically(i.e., while adding ADD and while update SAVE)
 *   button_id : id of the button in form helper(i.e., modal_helper)
+*   
+
+<table>
+  <tr>
+   <td>
+<strong>Param</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+   <td><strong>Default</strong>
+   </td>
+   <td><strong>Example</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>parent_ref
+   </td>
+   <td>Parent helper reference(i.e., table or card) to which the data has to get reflected
+   </td>
+   <td>NA
+   </td>
+   <td>tableref
+   </td>
+  </tr>
+  <tr>
+   <td>modal_helper
+   </td>
+   <td>helper that is to be opened in modal(ex: form)
+   </td>
+   <td>NA
+   </td>
+   <td>form_helper_name
+   </td>
+  </tr>
+  <tr>
+   <td>title
+   </td>
+   <td>Title of the modal ( Dynamic Value )
+   </td>
+   <td>NA
+   </td>
+   <td>Add Category
+   </td>
+  </tr>
+  <tr>
+   <td>cdata
+   </td>
+   <td>To assign custom_data to form fields that might be data of row item clicked or static data
+   </td>
+   <td>NA
+   </td>
+   <td>[{form_field_name: "job_id",item_id_key:"id"},{form_field_name: "job_id",item_id:"7"}] i.e., form_field_name is field name in the form and item_id_key is the field_name in the row item clicked and item_id is a static value
+   </td>
+  </tr>
+  <tr>
+   <td>button_label
+   </td>
+   <td>To change ok button name of the modal dynamically(i.e., while adding ADD and while update SAVE)
+   </td>
+   <td>NA
+   </td>
+   <td>Save
+   </td>
+  </tr>
+  <tr>
+   <td>button_id
+   </td>
+   <td>id of the button in form helper(i.e., modal_helper)
+   </td>
+   <td>NA
+   </td>
+   <td>addprojectbutton
+   </td>
+  </tr>
+</table>
+
 
 * - Mandatory
 
-<h3 id="modal_load_related">Modal_load_related:</h3>
+<h2>Sys_modal_load_related:</h2>
 
 
 
 
 *   Loads Related Form ( Ex: New Job for Candidate Table )
 
-<h2 id="ajax">Ajax</h2>
+<h1 id="ajax">Ajax</h1>
 
 
-<h3 id="ajax">Ajax</h3>
+<h2>Sys_ajax</h2>
 
 
 
@@ -97,7 +233,7 @@ Params: json
 
 Params: 
 
-helper_ref : reference of the helper to get reflected after update.
+parent_ref : reference of the helper to get reflected after update.
 
 data: Data to be updated.
 
@@ -107,66 +243,267 @@ method : delete/put/post/get
 
 url : rest expression of update 
 
-<h3>Ajax_get: </h3>
+<h2>Sys_ajax_get: </h2>
 
 
 
 
 *   Fetch data.
+*   Response_data is stored in ui.map.get_resonse,so, it is available across chain of handlers
+*   
 
 Params
 
-url : url expression.
+url : url expression to feth data.
 
-<h3>Ajax_update: </h3>
+whereCon : where condition
+
+
+<table>
+  <tr>
+   <td><strong>Param</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+   <td><strong>Default</strong>
+   </td>
+   <td><strong>Example</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>url
+   </td>
+   <td>Url to fetch the data
+<p>
+(trigger expression or from keys of form helper)
+   </td>
+   <td>NA
+   </td>
+   <td>proect(trigger_expression)
+   </td>
+  </tr>
+</table>
+
+
+<h2>Sys_ajax_update: </h2>
 
 
 Params: 
 
 
 
-*   helper_ref : reference of the helper to get reflected after update.
+*   parent_ref : reference of the helper to get reflected after update.
 *   url : url expression
 *   id: Value Ref to be updated.
-*   data: Data to be updated.
+*   update_data: Data to be updated.
 
-<h3 id="ajax_delete">Ajax_delete:</h3>
+<table>
+  <tr>
+   <td>
+<strong>Param</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+   <td><strong>Default</strong>
+   </td>
+   <td><strong>Example</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>parent_ref
+   </td>
+   <td>reference of the helper that is to be reflected after update
+   </td>
+   <td>NA
+   </td>
+   <td>tableref
+   </td>
+  </tr>
+  <tr>
+   <td>url
+   </td>
+   <td>url expression to update data
+   </td>
+   <td>NA
+   </td>
+   <td>project
+   </td>
+  </tr>
+  <tr>
+   <td>id
+   </td>
+   <td>id of data to be updated.
+   </td>
+   <td>NA
+   </td>
+   <td>3
+   </td>
+  </tr>
+  <tr>
+   <td>update_data
+   </td>
+   <td>Data to be updated
+   </td>
+   <td>NA
+   </td>
+   <td>{“is_active”:”1”}
+   </td>
+  </tr>
+</table>
+
+
+<h2>Sys_ajax_delete:</h2>
 
 
 Params : 
 
 
 
-*   helper_ref : reference of the helper to which data has to get reflected
+*   parent_ref : reference of the helper to which data has to get reflected
 *   url : trigger expression to delete the record(ex: department/{id})
 *   delete_key : key name in the item with which record should be deleted(default is id)
 
-<h3 id="ajax_insert">Ajax_insert:</h3>
+<table>
+  <tr>
+   <td>
+<strong>Param</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+   <td><strong>Default</strong>
+   </td>
+   <td><strong>Example</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>parent_ref
+   </td>
+   <td>reference of the helper to which data has to get reflected
+   </td>
+   <td>NA
+   </td>
+   <td>tableref
+   </td>
+  </tr>
+  <tr>
+   <td>url
+   </td>
+   <td>trigger expression to delete the record
+   </td>
+   <td>NA
+   </td>
+   <td>department/{id}
+   </td>
+  </tr>
+  <tr>
+   <td>delete_key
+   </td>
+   <td>key name in the item with which record should be deleted
+   </td>
+   <td>id
+   </td>
+   <td>department_id
+   </td>
+  </tr>
+</table>
+
+
+<h2>Sys_ajax_post:</h2>
 
 
 Params: 
 
 
 
-*   helper_ref : reference of the helper to be reflected after update.
+*   parent_ref : reference of the helper to be reflected after update.
 *   url : url expression
 *   data: Data to be inserted.
 
-<h2 id="misc">MISC</h2>
+<table>
+  <tr>
+   <td>
+<strong>Param</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+   <td><strong>Default</strong>
+   </td>
+   <td><strong>Example</strong>
+   </td>
+  </tr>
+  <tr>
+   <td> parent_ref
+   </td>
+   <td>reference of the helper to be reflected after update
+   </td>
+   <td>NA
+   </td>
+   <td>tableref
+   </td>
+  </tr>
+  <tr>
+   <td> url
+   </td>
+   <td>To fetch data
+   </td>
+   <td>NA
+   </td>
+   <td>project
+   </td>
+  </tr>
+  <tr>
+   <td> data
+   </td>
+   <td>Data to be inserted
+   </td>
+   <td>NA
+   </td>
+   <td>{“name”:”test”,”code”:”1234”}
+   </td>
+  </tr>
+</table>
 
 
-<h3 id="navigate">Navigate:</h3>
+<h1 id="misc">MISC</h1>
+
+
+<h2>Sys_navigate:</h2>
 
 
 Params : 
 
 
 
-*   url : navigate url
+*   navigate_url : navigate url
 
-If url exists, then it navigates to that url. Else it navigates to back page in the history 
+If url exists, then it navigates to that url. Else it navigates to previous page in the history 
 
-<h3 id="alert_confirm">Alert_confirm:</h3>
+
+<table>
+  <tr>
+   <td><strong>Param</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+   <td><strong>Default</strong>
+   </td>
+   <td><strong>Example</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>navigate_url
+   </td>
+   <td>to change route
+   </td>
+   <td>NA
+   </td>
+   <td>/list/project
+   </td>
+  </tr>
+</table>
+
+
+<h2>Sys_alert_confirm:</h2>
 
 
 
@@ -181,22 +518,61 @@ Message: Message to be printed in the modal body
 
 Title: 
 
-<h3 id="copy_save">Copy_Save</h3>
+<h2>Sys_copy_Save</h2>
 
 
 
 
-*   Copies data to helper_ref
+*   Copies data to parent_ref
+*   It will search for id of data in the parent_ref’s collection data, if id found, will replace that object, else appends the data to the parent collection_data
 
-Params
+Params:
 
- helper_ref, data, id
+ parent_ref, data, id
 
 
 
-*   helper_ref : reference of the helper to which data has to be updated
+*   parent_ref : reference of the helper to which data has to be updated
+*   update_data: data to be appended or replaced 
 
-<h3>Filters</h3>
+<table>
+  <tr>
+   <td>
+<strong>Param</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+   <td><strong>Default</strong>
+   </td>
+   <td><strong>Example</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>parent_ref
+   </td>
+   <td>reference of the helper to which data has to be updated
+   </td>
+   <td>NA
+   </td>
+   <td>tableref
+   </td>
+  </tr>
+  <tr>
+   <td>update_data
+   </td>
+   <td>Data to be replaced or appended to parent_data
+   </td>
+   <td>NA
+   </td>
+   <td>{“name”:”test”,
+<p>
+“id”:”12”}
+   </td>
+  </tr>
+</table>
+
+
+<h2>Sys_filters</h2>
 
 
 
@@ -209,7 +585,53 @@ Params
 
 
 *   filter_ref : reference of filter helper
-*   helper_ref : reference of the table helper to which filtered data 
+*   parent_ref : reference of the table helper to which filtered data to be reflected
 *   filter_method : save/apply
+
+<table>
+  <tr>
+   <td>
+<strong>Param</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+   <td><strong>Default</strong>
+   </td>
+   <td><strong>Example</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>filter_ref
+   </td>
+   <td>reference of filter helper
+   </td>
+   <td>NA
+   </td>
+   <td>projectfilterref
+   </td>
+  </tr>
+  <tr>
+   <td>parent_ref
+   </td>
+   <td>reference of the table helper to which filtered data to be reflected
+   </td>
+   <td>NA
+   </td>
+   <td>tableref
+   </td>
+  </tr>
+  <tr>
+   <td>filter_method
+   </td>
+   <td>To apply or save filter
+   </td>
+   <td>NA
+   </td>
+   <td>filter_method:apply
+   </td>
+  </tr>
+</table>
+
+
 
 <!-- Docs to Markdown version 1.0β17 -->
