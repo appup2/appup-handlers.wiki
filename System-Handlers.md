@@ -1,7 +1,8 @@
-<h1 id="form">Form</h1>
+
+<h2 id="form">Form</h2>
 
 
-<h2>Appup_form_set_fields:</h2>
+<h3>Appup_form_set_fields:</h3>
 
 
 <ul>
@@ -42,10 +43,10 @@ Params: none
 </table>
 
 
-<h2>Appup_form_load: </h2>
+<h3>Appup_form_load: </h3>
 
 
-<h2>Populates Form data based on Id.</h2>
+<h3>Populates Form data based on Id.</h3>
 
 
 <ul>
@@ -62,7 +63,7 @@ Params: none
 <p>
  Params: none
 </p>
-<h2>Appup_form_submit:</h2>
+<h3>Appup_form_submit:</h3>
 
 
 <ul>
@@ -121,7 +122,7 @@ Params :
 </table>
 
 
-<h2>Appup_form_validate</h2>
+<h3>Appup_form_validate</h3>
 
 
 <ul>
@@ -132,10 +133,10 @@ Params :
 <p>
 Params: none
 </p>
-<h1 id="modal">Modal</h1>
+<h2 id="modal">Modal</h2>
 
 
-<h2>Appup_modal_load:</h2>
+<h3>Appup_modal_load:</h3>
 
 
 <ul>
@@ -242,7 +243,7 @@ Params: json
 <p>
 * - Mandatory
 </p>
-<h2>Appup_modal_load_related:</h2>
+<h3>Appup_modal_load_related:</h3>
 
 
 <ul>
@@ -250,10 +251,10 @@ Params: json
 <li>Loads Related Form ( Ex: New Job for Candidate Table )
 </li>
 </ul>
-<h1 id="ajax">Ajax</h1>
+<h2 id="ajax">Ajax</h2>
 
 
-<h2>Appup_ajax</h2>
+<h3>Appup_ajax</h3>
 
 
 <ul>
@@ -281,7 +282,7 @@ method : delete/put/post/get
 <p>
 url : rest expression of update 
 </p>
-<h2>Appup_ajax_get: </h2>
+<h3>Appup_ajax_get: </h3>
 
 
 <ul>
@@ -329,7 +330,7 @@ whereCon : where condition
 </table>
 
 
-<h2>Appup_ajax_update: </h2>
+<h3>Appup_ajax_update: </h3>
 
 
 <p>
@@ -402,7 +403,7 @@ Params:
 </table>
 
 
-<h2>Appup_ajax_delete:</h2>
+<h3>Appup_ajax_delete:</h3>
 
 
 <p>
@@ -412,7 +413,7 @@ Params :
 
 <li>parent_ref : reference of the helper to which data has to get reflected
 
-<li>delete_url : trigger expression to delete the record(ex: department)
+<li>url : trigger expression to delete the record(ex: department)
 
 <li>delete_key : key name in the item with which record should be deleted(default is id)
 </li>
@@ -462,7 +463,7 @@ Params :
 </table>
 
 
-<h2>Appup_ajax_post:</h2>
+<h3>Appup_ajax_post:</h3>
 
 
 <p>
@@ -522,10 +523,10 @@ Params:
 </table>
 
 
-<h1 id="misc">MISC</h1>
+<h2 id="misc">MISC</h2>
 
 
-<h2>Appup_navigate:</h2>
+<h3>Appup_navigate:</h3>
 
 
 <p>
@@ -564,7 +565,7 @@ If url exists, then it navigates to that url. Else it navigates to previous page
 </table>
 
 
-<h2>Appup_alert_confirm:</h2>
+<h3>Appup_alert_confirm:</h3>
 
 
 <ul>
@@ -585,7 +586,7 @@ Message: Message to be printed in the modal body
 <p>
 Title: 
 </p>
-<h2>Appup_copy_Save</h2>
+<h3>Appup_copy_Save</h3>
 
 
 <ul>
@@ -645,7 +646,7 @@ Params:
 </table>
 
 
-<h2>Appup_filters</h2>
+<h3>Appup_filters</h3>
 
 
 <ul>
@@ -713,7 +714,7 @@ Params
 </table>
 
 
-<h2>Appup_Show_slideout_route</h2>
+<h3>Appup_Show_slideout_route</h3>
 
 
 <ul>
@@ -728,4 +729,4 @@ Params
 </p>
 <ul>
 
-<li>Sliideout_url : page url of child 
+<li>Slideout_url : page url of child 
