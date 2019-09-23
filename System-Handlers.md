@@ -1,4 +1,3 @@
-
 <h2 id="form">Form</h2>
 
 
@@ -730,3 +729,47 @@ Params
 <ul>
 
 <li>Slideout_url : page url of child 
+</li>
+</ul>
+<h3>Appup_simple_filter</h3>
+
+
+<ul>
+
+<li>It filter the collection data based on the selected filter condition
+
+<li>It appends the selected filter condition to the url of the parent to fetch the filtered data
+</li>
+</ul>
+<p>
+Params
+</p>
+<ul>
+
+<li>parent_ref : Reference of parent (i.e., collection_table or collection_card)
+
+<li>url : url given in parent helper (ex: <code>https://handlerstest.appup.cloud/v2/project?where=</code>) 
+</li>
+</ul>
+<h3>Appup_simple_search</h3>
+
+
+<ul>
+
+<li>It is used to search fields in the list card
+
+<li>It forms the search condition for the fields given and append that condition to url
+
+<li>Assign the formed url to parent using its reference
+</li>
+</ul>
+<p>
+Params
+</p>
+<ul>
+
+<li>parent_ref : Reference of parent( i.e., collection_table or collection_card)
+
+<li>url : url of the parent table (ex: <code>https://handlerstest.appup.cloud/v2/project?where=</code>) 
+
+<li>search_fields : array of fields to be searched in the parent (ex: [name,created_by])
