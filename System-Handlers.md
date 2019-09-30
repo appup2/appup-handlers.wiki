@@ -132,6 +132,17 @@ Params :
 <p>
 Params: none
 </p>
+<h3>Appup_clear_form_fields</h3>
+
+
+<ul>
+
+<li>It clears the current form fields using id given in the id prop of form helper 
+</li>
+</ul>
+<p>
+Params : none
+</p>
 <h2 id="modal">Modal</h2>
 
 
@@ -583,7 +594,7 @@ Params:
 Message: Message to be printed in the modal body
 </p>
 <p>
-Title: 
+Title: Title of the modal
 </p>
 <h3>Appup_copy_Save</h3>
 
@@ -662,15 +673,18 @@ Params
 
 <li>filter_ref : reference of filter helper
 
-<li>parent_ref : reference of the table helper to which filtered data to be reflected
-
+<li>parent_ref : reference of the table helper to which filtered data to be reflected 
+<ul>
+ 
 <li>filter_method : save/apply
 
 <table>
   <tr>
    <td>
 <strong>Param</strong>
-</li>
+</li> 
+</ul>
+</li> 
 </ul>
    </td>
    <td><strong>Description</strong>
