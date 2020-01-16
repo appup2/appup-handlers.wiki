@@ -40,12 +40,9 @@ Params: none
 </strong>key.
 <li>Id can be taken from route (:id) or appup global object ([component ref].id)
 <li>If id found, opens the form with prefilled values, else opens the new form
-<li>Should use Ajax_get handler
+<li>If we want to
 </li>
 </ul>
-<p>
- Params: none
-</p>
 <h3>Appup_form_submit:</h3>
 <ul>
 <li>Insert/update based on Id.
@@ -478,7 +475,11 @@ Params :
 <li>navigate_url : navigate url
 <li>routekey_obj:its an object(key:which is exist in navigate url,value:which
 value to be append to that key)
-<li>
+<li>id_required:false when we want to delete id from the data.in case of id is
+not required.
+<p>
+    Otherwise form will go to update instead of inserting.
+</p>
 </li>
 </ul>
 <p>
@@ -489,7 +490,19 @@ in the history
 Example:-
 </p>
 <p>
-{"navigate_url":"url/routeKey1/routeKey2","routekey_obj":{"routeKey1":"CLOUD_ID","routeKey2":"ID"}}
+{
+</p>
+<p>
+"navigate_url":"url/routeKey1/routeKey2",
+</p>
+<p>
+"routekey_obj":{"routeKey1":"CLOUD_ID","routeKey2":"ID"},
+</p>
+<p>
+”Id_required”:false
+</p>
+<p>
+}
 </p>
 <table>
   <tr>
@@ -691,6 +704,41 @@ Params
 <code>https://handlerstest.appup.cloud/v2/project?where=</code>)
 <li>search_fields : array of fields to be searched in the parent (ex:
 [name,created_by])
+<li>Incase of using ac-dynamic-kanban helper need to pass stage_item_url from
+the handler params.
+<p>
+    Eg:
+</p>
+<p>
+    {
+</p>
+<p>
+    "stage_item_url": {
+</p>
+<p>
+     "stage_url":"stage url",
+</p>
+<p>
+     "item_url":“item url"
+</p>
+<p>
+    },
+</p>
+<p>
+     "url": "url",
+</p>
+<p>
+     "search_fields": ["status", "name"],
+</p>
+<p>
+     "dynamic_ref": "dynamicviewRef"
+</p>
+<p>
+     }
+</p>
+<p>
+    *change only the values
+</p>
 </li>
 </ul>
 <h3>Appup_Calendar</h3>
@@ -762,3 +810,164 @@ grouped cards ref.
 <li>icon_cloumn_name:pass  name of icon column
 </li>
 </ul>
+<h3>Appup_deserialize<br>
+</h3>
+<ul>
+<li>deserialize form data based on where clause condition.
+</li>
+</ul>
+<p>
+Inputs to handlers:-
+</p>
+<ul>
+<li>The REST url is get from either form builder edit key or handler params.
+<li>where clause condition will get from route(id) or appup global object
+([component   ref].id) or    handler params.
+</li>
+</ul>
+<p>
+Handler processing:-
+</p>
+<ul>
+<li>It will fetch  data based on REST url and where clause condition from
+server.
+<li>It will read data from json output and set to form field values.
+</li>
+</ul>
+<h3>Appup_deserialize_from_URLparams</h3>
+<ul>
+<li>It will get the form values from URLParams if exists.
+<li>Making URLParams as json object and set to form fields values.
+</li>
+</ul>
+<h3>Appup_bulk_all</h3>
+<p>
+    -   We have bulkParams to assign a value to all records.
+</p>
+<p>
+    -   We have bulk url which is used to trigger workflow.
+</p>
+<p>
+    -   We have filter params which are act as condition for all the records
+instead of id’s
+</p>
+<p>
+    -   We have to update records with out using id’s
+</p>
+<p>
+</p>
+<h3>Appup_bulk_select</h3>
+<p>
+     -   It has bulk url where it has to trigger the workflow.
+</p>
+<p>
+     -   It has jsonarray ie., array of id’s where we have to get bulk id’s
+which ever we have selected.
+</p>
+<p>
+     -   The bulkParams is used to assign a value to that particular id’s which
+are we selected.
+</p>
+<h3>Appup_All_my_handler</h3>
+<ul>
+<li>It is used to filter particular user records and all the records.
+</li>
+</ul>
+<p>
+Params:-
+</p>
+<ul>
+<li>parent_ref: Reference of parent( i.e., collection table ref,collection card
+ref etc..,).
+<li>append_key:It is an object where we can pass where clause to append
+collection table, card etc..,(For all append_key is not required)
+</li>
+</ul>
+<p>
+Json format:-
+</p>
+<p>
+{“parent_ref”:”newkan_list_viewRef”,”append_key”: {“where”:
+“status=%27open%27”}}
+</p>
+<h3>Appup_drag_and_drop</h3>
+<ul>
+<li>It is used for drag and drop of cards and list view in collection grouped
+card helpers.
+</li>
+</ul>
+<p>
+params:
+</p>
+<ul>
+<li>parent_ref: Reference of parent( i.e.,,collection card ref).
+<li>table : page_cms_table
+</li>
+</ul>
+<p>
+Json format:
+</p>
+<p>
+{"parent_ref":"list_grouped_cardsRef","table":"page_cms_table"}
+</p>
+<h3>Appup_advanced_filter</h3>
+<ul>
+<li>It is used for apply and save filters in advanced filter with a reference
+object where multiple references can be passed in handler params.
+<p>
+    Params :
+</p>
+<ul>
+<li>ref_obj with multiple helper_refs and in case of applying the filter for
+kanban view need to pass the stage url and item url otherwise no need of sending
+the stage url and item url.
+<p>
+        Eg:
+</p>
+<p>
+        { "ref_obj": [
+</p>
+<p>
+        {
+</p>
+<p>
+        "ref": "helper reference",
+</p>
+</li>
+</ul>
+</li>
+</ul>
+<p>
+                      "url": "url"
+</p>
+<p>
+        },
+</p>
+<p>
+        {
+</p>
+<p>
+         "ref": "kanban helper reference",
+</p>
+<p>
+         “stage_url":"stage url",
+</p>
+<p>
+         "item_url":"item url"
+</p>
+<p>
+        }
+</p>
+<p>
+        ],"filter_method": "apply" }
+</p>
+<ul>
+<li>filter_method : This param needs to be sent in handler params in case of
+save functionality. When we click on save we need to display a modal in which
+the filter name needs to be entered. The form helper which needs to be displayed
+in a modal on click of save button needs to be sent as modal_helper in handler
+params.
+<p>
+        Eg: {"modal_helper":"saveFilterForm","title":"Save
+Filter","button_label":"Save","button_id":"savefilter_id","filter_method":"save"}
+</p>
