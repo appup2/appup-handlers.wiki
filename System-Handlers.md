@@ -1,3 +1,4 @@
+
 <h2 id="form">Form</h2>
 <h3>Appup_form_set_fields:</h3>
 <ul>
@@ -480,6 +481,11 @@ not required.
 <p>
     Otherwise form will go to update instead of inserting.
 </p>
+<ul>
+<li>route_params:false When you want to append existing route params like
+route_id,id,pid  then pass params value as true.
+</li>
+</ul>
 </li>
 </ul>
 <p>
@@ -499,7 +505,10 @@ Example:-
 "routekey_obj":{"routeKey1":"CLOUD_ID","routeKey2":"ID"},
 </p>
 <p>
-”Id_required”:false
+”Id_required”:false,
+</p>
+<p>
+“route_params”:false
 </p>
 <p>
 }
