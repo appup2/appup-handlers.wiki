@@ -1,4 +1,3 @@
-
 <h2 id="form">Form</h2>
 <h3>Appup_form_set_fields:</h3>
 <ul>
@@ -41,9 +40,28 @@ Params: none
 </strong>key.
 <li>Id can be taken from route (:id) or appup global object ([component ref].id)
 <li>If id found, opens the form with prefilled values, else opens the new form
-<li>If we want to
 </li>
 </ul>
+<p>
+Params:<br>
+1.parsing:required if we need to parse the json data in response .
+</p>
+<p>
+2.columns:which fields we want to parse from the respnse data.its an array.
+</p>
+<p>
+Ex:
+</p>
+<p>
+{<br>
+“Parsing”:”required”,
+</p>
+<p>
+“columns”:[“column1”,”column2”,...]
+</p>
+<p>
+}
+</p>
 <h3>Appup_form_submit:</h3>
 <ul>
 <li>Insert/update based on Id.
@@ -133,6 +151,18 @@ the row item clicked and item_id is a static value)
 adding ADD and while update SAVE)
 <li>button_id : id of the button in form helper(i.e., modal_helper)
 <li>Id_data:if you want to pass the parent page id
+<li>item_key:it’s default id. If we want to get the required data from item with
+specific column
+<li>group_key:required when we insert/update data based on group.<br>
+Ex:{<br>
+ "parent_ref": "Ref",<br>
+ "modal_helper": "Form helper name",<br>
+ "title": "Add Group",<br>
+ "button_label": "Save",<br>
+ "button_id": "addgroup",<br>
+ "item_key": "group_id",<br>
+“group_key”:”group_id”<br>
+ }
 <table>
   <tr>
    <td>
@@ -223,6 +253,28 @@ and while update SAVE)
    <td>{"id_data":"APPUP.helpers.slideout_parent_id"}
    </td>
   </tr>
+  <tr>
+   <td>item_key
+   </td>
+   <td>id
+   </td>
+   <td>id
+   </td>
+   <td>Give column name if we want get the data from item except id.
+   </td>
+  </tr>
+  <tr>
+   <td>group_key
+   </td>
+   <td>In case of grouped data.If we do insert/update on  record.it will reflect
+to that particular group based on group_key
+   </td>
+   <td>NA
+   </td>
+   <td>Column name<br>
+ex:project_id
+   </td>
+  </tr>
 </table>
 <p>
 * - Mandatory
@@ -272,7 +324,8 @@ Params
 url : url expression to fetch data.
 </p>
 <p>
-whereCon : where condition
+item_key:default id. Change if we want to get the data from different column
+name
 </p>
 <table>
   <tr>
@@ -294,7 +347,17 @@ whereCon : where condition
    </td>
    <td>NA
    </td>
-   <td>proect(trigger_expression)
+   <td>project(trigger_expression)
+   </td>
+  </tr>
+  <tr>
+   <td>item_key
+   </td>
+   <td>default id. Change if we want to get the data from different column name
+   </td>
+   <td>id
+   </td>
+   <td>
    </td>
   </tr>
 </table>
@@ -694,8 +757,21 @@ Params
 <li>parent_ref : Reference of parent (i.e., collection_table or collection_card)
 <li>url : url given in parent helper (ex:
 <code>https://handlerstest.appup.cloud/v2/project?where=</code>)
+<li>count_url: count_url given in parent helper.
+<li>Save_filter:it's true if we want to apply the saved filter.<br>
+Example:   <br>
+{ "ref_obj":[{ "ref": "ref", <br>
+        "url": "/siterecording-v2/session_recordings",
 </li>
 </ul>
+<p>
+                  "count_url":
+"/siterecording-v2/session_recordings?fields=count(distinct
+session_id)%20as%20count&order_by=created_date"<br>
+             },{...}] ,<br>
+          ”save_filter”:true<br>
+        }
+</p>
 <h3>Appup_simple_search</h3>
 <ul>
 <li>It is used to search fields in the list card
@@ -867,7 +943,7 @@ instead of id’s
 </p>
 <h3>Appup_bulk_select</h3>
 <p>
-     -   It has bulk url where it has to trigger the workflow.
+     -   It has a bulk url where it has to trigger the workflow.
 </p>
 <p>
      -   It has jsonarray ie., array of id’s where we have to get bulk id’s
@@ -934,10 +1010,7 @@ the stage url and item url.
         Eg:
 </p>
 <p>
-        { "ref_obj": [
-</p>
-<p>
-        {
+        { "ref_obj": [{
 </p>
 <p>
         "ref": "helper reference",
@@ -947,7 +1020,10 @@ the stage url and item url.
 </li>
 </ul>
 <p>
-                      "url": "url"
+                      "url": "helper url" ,
+</p>
+<p>
+                      “count_url”:"helper count_url"
 </p>
 <p>
         },
@@ -965,10 +1041,10 @@ the stage url and item url.
          "item_url":"item url"
 </p>
 <p>
-        }
+        }],
 </p>
 <p>
-        ],"filter_method": "apply" }
+        "filter_method": "apply" }
 </p>
 <ul>
 <li>filter_method : This param needs to be sent in handler params in case of
@@ -979,4 +1055,72 @@ params.
 <p>
         Eg: {"modal_helper":"saveFilterForm","title":"Save
 Filter","button_label":"Save","button_id":"savefilter_id","filter_method":"save"}
+</p>
+</li>
+</ul>
+<p>
+Appup_automation.
+</p>
+<ul>
+<li>It is used for form helper preload event after Appup_form_set_fields
+<li>Need to pass parent ref,app name ,workflow index as params.
+<li>Workflow index means inside form at which index you need the designer.
+<li>When a user  uses  form_inline instead of Appup_form_set_fields then form
+object will convert into array of objects in form_inline_preload  and then give
+respective array index.
+</li>
+</ul>
+<p>
+ex:
+</p>
+<table>
+  <tr>
+<td>{"parent_ref":"Simple_forms2_refs","app_name":"pushly","workflow_index":"0"}
+   </td>
+   <td>
+   </td>
+  </tr>
+</table>
+<p>
+Appup_integration_submit
+</p>
+<ul>
+<li>This handler is used while authenticating the specific integration
+<li>In this handler there is no need to pass any params just simply call this
+handler while authenticating the integration form.
+</li>
+</ul>
+<p>
+Integration_preload
+</p>
+<ul>
+<li>This handler is uses to get integrations of particular app  in vertical bar
+<li>This handle is used in vertical bar preload,item click and category click
+events.
+<li>Params need to be passed in preload events are app name and parent ref.
+<p>
+     Preload
+ex:{"app_name":"crmio","parent_ref":"new_integration_vertical_barRef"}
+</p>
+<ul>
+<li>Params need to be passed in item click events are app name,parent ref and
+category.
+</li>
+</ul>
+</li>
+</ul>
+<p>
+             Item click event ex:
+{"app_name":"crmio","parent_ref":"new_integration_vertical_barRef","item":"item"}
+</p>
+<ul>
+<li>Params need to be passed in category events are app name,parent ref and
+category.
+</li>
+</ul>
+<p>
+            Category click event ex:
+{"app_name":"crmio","parent_ref":"new_integration_grouped_cardsRef","category":"category"}
+</p>
+<p>
 </p>
