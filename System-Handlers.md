@@ -741,8 +741,20 @@ Params
 </p>
 <ul>
 <li>Slideout_url : page url of child
+<li>Parent_ref:parent page ref
+<li>{"slideout_url":"/slideoutthreeData","parent_ref":"list_data_ref","item_key":"id"}
 </li>
 </ul>
+<h3>Appup_Show_slideout</h3>
+<p>
+It is  used to get the next row data in  slideout without closing the existing
+slideout
+</p>
+<p>
+For that you have to pass the parent page ref, url(when we click on a row we
+will be getting a url  that url we have to give here ) .
+{inc:0,parent_ref:`list_data_ref`,url:`https://qa.appup.com/runtime/#/slideoutthree/slideoutthreeData`}
+</p>
 <h3>Appup_simple_filter</h3>
 <ul>
 <li>It filter the collection data based on the selected filter condition
@@ -1121,6 +1133,264 @@ category.
 <p>
             Category click event ex:
 {"app_name":"crmio","parent_ref":"new_integration_grouped_cardsRef","category":"category"}
+</p>
+<h3>Appup_email_template</h3>
+<ul>
+<li>It is used to save template html data to a global variable
+<li>Empty params
+</li>
+</ul>
+<h3>Appup_mail_send</h3>
+<ul>
+<li>It is used to send email
+<li>Need to pass appname in params e.g.,{‘app_name’ = ‘usertracker’}
+</li>
+</ul>
+<h3>Prepopulate_for_vertcialbar</h3>
+<ul>
+<li>It will fetch the entities from server and by providing inputs as server url
+for vertical bar component
+<li>Once we get entities from server we will form a array of JSON objects and
+pass to  vertical bar component through item prop by using helper reference.
+<li>Inputs:<br>
+{ "table_name":"500project", "parent_ref":"projectVerticalBarTemplate2Ref"}
+</li>
+</ul>
+<h3>UploadCSV</h3>
+<ul>
+<li> It will  read csv file data,form an array of JSON objects and store them
+into a database.
+</li>
+</ul>
+<p>
+Inputs:<br>
+  ex:{
+</p>
+<p>
+	"table_name": "page_cms_table",
+</p>
+<p>
+	"routeKey": {
+</p>
+<p>
+		"routeKey": "pid",
+</p>
+<p>
+		"routeColumn": "pid"
+</p>
+<p>
+	},
+</p>
+<p>
+	"itemKey": {
+</p>
+<p>
+		"itemKey": "task_group_id",
+</p>
+<p>
+		"itemColumn": "task_group_id"
+</p>
+<p>
+	}
+</p>
+<p>
+}
+</p>
+<h3>Appup_vertical_refresh</h3>
+<ul>
+<li>It will fetch data on demand based on project click.
+<li>It will fetch data on item click in vertical bar
+<li>Inputs :
+<p>
+    ex:{
+</p>
+<p>
+    	"ref_obj": [
+</p>
+<p>
+    		{
+</p>
+<p>
+    			"ref": "taskGroupedTableTemplate2Ref",
+</p>
+<p>
+    	"url":"https://handlerstest.500apps.com/v2/task_view?where=pid=routeKey1"
+</p>
+<p>
+    		}]
+</p>
+<p>
+         "routeKeyObj": {
+</p>
+<p>
+    		"routeKey1": "pid"
+</p>
+<p>
+    	},
+</p>
+<p>
+    	"parent_ref":"projectVerticalBarTemplate2Ref"
+</p>
+<p>
+    }
+</p>
+<h3>
+    get_file_obj_from_local</h3>
+<ul>
+<li>It will read uploaded file data form local storage,drive..etc.
+<li>Inputs: pass the column names to map and store in database
+</li>
+</ul>
+</li>
+</ul>
+<p>
+                {
+</p>
+<p>
+	"name":"name",
+</p>
+<p>
+	"type":"type",
+</p>
+<p>
+	"size":"size",
+</p>
+<p>
+                      "s3url":"file_url",
+</p>
+<p>
+                       "thumbnail":"thumbnail"
+</p>
+<p>
+                }
+</p>
+<h3>
+    File_upload_in_db</h3>
+<ul>
+<li>It will store file data and s3 url into database
+<li>It will generate thumbnail url  for images by hitting backend
+<li>Inputs:
+</li>
+</ul>
+<p>
+      { "table_name":"resource_gallary" }
+</p>
+<h3>     Refresh_verticalbar</h3>
+<ul>
+<li>It will update items in vertical bar it we do db operation like
+update,insert,delete..etc
+<li>Inputs:<br>
+ex:{"parent_ref":"projectVerticalBarTemplate2Ref"}
+</li>
+</ul>
+<p>
+Wizard_prefilleddata
+</p>
+<p>
+It  is used to get the data prefilled .
+</p>
+<p>
+Example:In wizard if we have created three forms.In first form you will be
+entering the data and you will click next button you will get another form.when
+you click back button the form details should get prefilled.For that purpose you
+have to use this
+</p>
+<p>
+In wizard component you have to call this handler in COMPLETED_STEP and
+CLICKED_BACK .
+</p>
+<p>
+Inputs:
+</p>
+<p>
+{"helpers":"wizard2LHS_wizard_ref"}  (wizard ref you have to pass)
+</p>
+<p>
+Wizard_custum
+</p>
+<p>
+ It is used to get data from forms and form in to single object(single table
+insert)
+</p>
+<p>
+Example:In wizard if we have created three forms.Then all three forms data will
+formed in to single object .
+</p>
+<p>
+ You have to call this  handler in FINISHED_STEP
+</p>
+<p>
+Inputs:
+</p>
+<p>
+{"helper_ref":"wizard2LHS_wizard_ref"}
+</p>
+<p>
+Wizard_form_deserialise_data
+</p>
+<p>
+ It is used to get the prefilled data	. In form we have to call this handler
+after form_inline_preload.
+</p>
+<p>
+Inputs:
+</p>
+<p>
+ Empty handler params(empty object)
+</p>
+<p>
+Appup_inline_formedit_preload
+</p>
+<p>
+ It is used to get the data prefilled in inline-form-edit component .
+</p>
+<p>
+Inputs:
+</p>
+<p>
+{
+</p>
+<p>
+"current_ref":"slideouttypeLhs_data_inline_foem_edit_ref",
+</p>
+<p>
+"table_name":"page_cms_table"
+</p>
+<p>
+}
+</p>
+<p>
+Form_inline_preload
+</p>
+<p>
+When we use form-inline in form-builder component .
+</p>
+<p>
+  Gets Form JSON from UI_JSON and sets to Form helper.
+</p>
+<p>
+Inputs:Empty params.
+</p>
+<h3>calcute_date</h3>
+<ul>
+<li>It will generate dates dynamically by selecting last month,last
+year,Today...etc
+</li>
+</ul>
+<h3>Appup_duplicate</h3>
+<ul>
+<li>It will duplicate the single record.
+<li>It will fetch record based on id from the database what record to be
+duplicated.it  will insert(duplicate) database.
+<li>Inputs:
+</li>
+</ul>
+<p>
+        ex: {"getUrl":"v2/messages","columnName":"title","deleteKeys":["id",
+"domain_id", "created_by", "created_date", "is_opt_in", "is_active",
+"no_of_days", "updated_date", "updated_by"] }
+</p>
+<p>
 </p>
 <p>
 </p>
