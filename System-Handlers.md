@@ -47,7 +47,7 @@ Params:<br>
 1.parsing:required if we need to parse the json data in response .
 </p>
 <p>
-2.columns:which fields we want to parse from the respnse data.its an array.
+2.columns:which fields we want to parse from the response data.its an array.
 </p>
 <p>
 Ex:
@@ -61,6 +61,12 @@ Ex:
 </p>
 <p>
 }
+</p>
+<p>
+For Automation parent_ref and workflow_index need to be passed like JSON object
+</p>
+<p>
+ex:{“parent_ref”:”helperef”,”workflow_index”:”2”}
 </p>
 <h3>Appup_form_submit:</h3>
 <ul>
@@ -1146,7 +1152,7 @@ category.
 <li>Need to pass appname in params e.g.,{‘app_name’ = ‘usertracker’}
 </li>
 </ul>
-<h3>Prepopulate_for_vertcialbar</h3>
+<h3>Prepopulate_for_verticalbar</h3>
 <ul>
 <li>It will fetch the entities from server and by providing inputs as server url
 for vertical bar component
@@ -1286,91 +1292,79 @@ ex:{"parent_ref":"projectVerticalBarTemplate2Ref"}
 <p>
 Wizard_prefilleddata
 </p>
-<p>
-It  is used to get the data prefilled .
-</p>
-<p>
-Example:In wizard if we have created three forms.In first form you will be
+<ul>
+<li>It  is used to get the data prefilled .
+<li>Example:In wizard if we have created three forms.In first form you will be
 entering the data and you will click next button you will get another form.when
 you click back button the form details should get prefilled.For that purpose you
 have to use this
-</p>
-<p>
-In wizard component you have to call this handler in COMPLETED_STEP and
+<ul>
+<li>In wizard component you have to call this handler in COMPLETED_STEP and
 CLICKED_BACK .
-</p>
+<li>Inputs:
+</li>
+</ul>
+</li>
+</ul>
 <p>
-Inputs:
-</p>
-<p>
-{"helpers":"wizard2LHS_wizard_ref"}  (wizard ref you have to pass)
+          {"helpers":"wizard2LHS_wizard_ref"}  (wizard ref you have to pass)
 </p>
 <p>
 Wizard_custum
 </p>
-<p>
- It is used to get data from forms and form in to single object(single table
+<ul>
+<li> It is used to get data from forms and form in to single object(single table
 insert)
-</p>
+<li>Example:In wizard if we have created three forms.Then all three forms data
+will formed in to single object .
+<li> You have to call this  handler in FINISHED_STEP
+<li>Inputs:
+</li>
+</ul>
 <p>
-Example:In wizard if we have created three forms.Then all three forms data will
-formed in to single object .
-</p>
-<p>
- You have to call this  handler in FINISHED_STEP
-</p>
-<p>
-Inputs:
-</p>
-<p>
-{"helper_ref":"wizard2LHS_wizard_ref"}
+        {"helper_ref":"wizard2LHS_wizard_ref"}
 </p>
 <p>
 Wizard_form_deserialise_data
 </p>
-<p>
- It is used to get the prefilled data	. In form we have to call this handler
+<ul>
+<li> It is used to get the prefilled data	. In form we have to call this handler
 after form_inline_preload.
-</p>
+<li>Inputs:
+</li>
+</ul>
 <p>
-Inputs:
-</p>
-<p>
- Empty handler params(empty object)
+           Empty handler params(empty object)
 </p>
 <p>
 Appup_inline_formedit_preload
 </p>
+<ul>
+<li> It is used to get the data prefilled in inline-form-edit component .
+<li>Inputs:
 <p>
- It is used to get the data prefilled in inline-form-edit component .
+    {
 </p>
 <p>
-Inputs:
+    "current_ref":"slideouttypeLhs_data_inline_foem_edit_ref",
 </p>
 <p>
-{
+    "table_name":"page_cms_table"
 </p>
 <p>
-"current_ref":"slideouttypeLhs_data_inline_foem_edit_ref",
+    }
 </p>
-<p>
-"table_name":"page_cms_table"
-</p>
-<p>
-}
-</p>
+</li>
+</ul>
 <p>
 Form_inline_preload
 </p>
-<p>
-When we use form-inline in form-builder component .
-</p>
-<p>
-  Gets Form JSON from UI_JSON and sets to Form helper.
-</p>
-<p>
-Inputs:Empty params.
-</p>
+<ul>
+<li>When we use form-inline in form-builder component .
+<li>  Gets Form JSON from UI_JSON and sets to Form helper.
+<li>Inputs:Empty params.
+</li>
+</ul>
 <h3>calcute_date</h3>
 <ul>
 <li>It will generate dates dynamically by selecting last month,last
